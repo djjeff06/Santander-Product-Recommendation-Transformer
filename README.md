@@ -14,7 +14,7 @@ This project is part of our deliverables for the course of Data Science (EE5175)
 
 ## Instructions
 
-1. Open a terminal and navigate to the project directory.
+1. Download the dataset: https://drive.google.com/drive/folders/17I2ZK4R3ecQX_yjFSCP79T2M7x218h2Q?usp=sharing
 
 2. Install project dependencies: 
    'pip install -r requirements.txt' 
