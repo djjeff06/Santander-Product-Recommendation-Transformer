@@ -24,5 +24,14 @@ This project is part of our deliverables for the course of Data Science (EE5175)
    'python training.py training_data_path model_name'
 
    Note:
-   'training_data_path': path containing training set (in csv format)
-   'model_name': name of the trained model (no file extension needed)
+   'training_data_path': path containing training and val folders (e.g., project/dataset)
+   'model_name': name of the trained model (no file extension needed) (e.g., best_model)
+   
+4. For hyperparameter tuning, change the values in model_configs.py.
+
+5. To generate submission file for Kaggle:
+   'python generate_predictions.py test_data_path model_name'
+   
+   Note:
+   'test_data_path': path containing test folder (e.g., project/dataset)
+   'model_name': name of the trained model (no file extension needed, include path if needed) (e.g., best_model, models/best_model)

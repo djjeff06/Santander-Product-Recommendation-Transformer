@@ -7,20 +7,13 @@ from torch.utils.data import TensorDataset, DataLoader
 from model import Classifier
 from metric import mapk, hrk
 import wandb
+from model_configs import CONFIG
 
 def training(data_folder, model_name):
     wandb.init(
         project="santander_product_recommendation",
         name=model_name,
-        config={
-            "epochs": 500,
-            "batch_size": 512,
-            "lr": 1e-3,
-            "embed_dim": 128,
-            "num_heads": 4,
-            "num_layers": 2,
-            "dropout": 0.2
-        }
+        config=CONFIG
     )
 
     config = wandb.config
@@ -28,11 +21,9 @@ def training(data_folder, model_name):
     X_train = np.load(data_folder+"/train/X_train.npy")
     y_train = np.load(data_folder+"/train/y_train.npy")
     padding_mask_train = np.load(data_folder+"/train/padding_mask_train.npy")
-    customers_train = np.load(data_folder+"/train/customers_train.npy")
     X_val = np.load(data_folder+"/val/X_val.npy")
     y_val = np.load(data_folder+"/val/y_val.npy")
     padding_mask_val = np.load(data_folder+"/val/padding_mask_val.npy")
-    customers_val = np.load(data_folder+"/val/customers_val.npy")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -154,7 +145,7 @@ def training(data_folder, model_name):
         # Save model if MAP@7 improves
         if map7 > best_map7:
             best_map7 = map7
-            torch.save(model.state_dict(), "models/"+model_name)
+            torch.save(model.state_dict(), "models/"+model_name+".pth")
             print(f"New best MAP@7: {best_map7:.4f}. Model saved.")
 
         scheduler.step(map7)
@@ -163,7 +154,7 @@ def training(data_folder, model_name):
 
 if __name__ == "__main__":
     if not (len(sys.argv) == 3 or len(sys.argv) == 4):
-        raise Exception('Include the data path and model_name as argument, e.g., python Q5.py training_set.csv best_model.')
+        raise Exception('Include the data path (containing train and val folders) and model_name as argument, e.g., python Q5.py dataset best_model.')
     data_folder = sys.argv[1]
     model_name = sys.argv[2]
     training(data_folder, model_name)
