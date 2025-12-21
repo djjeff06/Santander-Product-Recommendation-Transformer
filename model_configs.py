@@ -4,6 +4,6 @@ CONFIG={
         "lr": 1e-3,
         "embed_dim": 128,
         "num_heads": 4,
-        "num_layers": 2,
+        "num_layers": 3,
         "dropout": 0.2
     }

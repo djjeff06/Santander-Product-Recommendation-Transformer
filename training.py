@@ -52,7 +52,7 @@ def training(data_folder, model_name):
     val_dataset   = TensorDataset(X_val_tensor, y_val_tensor, padding_mask_val_tensor)
 
     # Create DataLoaders
-    batch_size = 512  # adjust as needed
+    batch_size = config.batch_size
 
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
     val_loader   = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
@@ -63,7 +63,8 @@ def training(data_folder, model_name):
         num_heads=config.num_heads,
         num_layers=config.num_layers,
         num_classes=y_train.shape[1],
-        dropout=config.dropout
+        dropout=config.dropout,
+        pooling_strategy="max"
     ).to(device)
 
     criterion = nn.BCEWithLogitsLoss()
@@ -87,7 +88,7 @@ def training(data_folder, model_name):
             mask_batch = mask_batch.to(device)
 
             optimizer.zero_grad()
-            logits = model(X_batch, padding_mask=mask_batch, device=device)
+            logits, _ = model(X_batch, padding_mask=mask_batch, device=device)
             loss = criterion(logits, y_batch)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -110,7 +111,7 @@ def training(data_folder, model_name):
                 y_batch = y_batch.to(device)
                 mask_batch = mask_batch.to(device)
 
-                logits = model(X_batch, padding_mask=mask_batch, device=device)
+                logits, _ = model(X_batch, padding_mask=mask_batch, device=device)
                 loss = criterion(logits, y_batch)
                 val_loss += loss.item() * X_batch.size(0)
 

@@ -64,7 +64,7 @@ def generate_predictions(data_folder, model_name):
             X_batch = X_batch.to(device)
             mask_batch = mask_batch.to(device)
             
-            logits = model(X_batch, padding_mask=mask_batch, device=device)
+            logits, _ = model(X_batch, padding_mask=mask_batch, device=device)
             probs = logits
             
             # Get top products
